@@ -5,10 +5,19 @@ carried from one documentation pipeline to the next and added to by each.
 
 This document started in an unusual position, and the position is worth stating
 before anything else: **the machine was partly known and its discs were not.**
-**Two** retail pressings have now been documented end to end, thirteen days
-apart, and they disagree with each other about the thing this document is least
-sure of. The first did not confirm what §1 expected; the second does. Both
-boxes are in §1, and neither has been deleted to make room for the other.
+**Three** retail pressings have now been documented end to end, all three cut
+within twenty-seven days of each other, and **no two of them do the same
+thing.** The first did not confirm what §1 expected; the second did; the third
+confirms §1 and is not the same product the second one was. All three boxes are
+in §1, and none has been deleted to make room for another.
+
+**The third one had to be identified before it could be described.** *The
+Secrets of Hosea Freeman* arrived from an owner who said *"I honestly have no
+idea what it is"*, and the file system does not say: thirty-one directories
+called `STORYnn`, 1,161 files with generated names, and a title field naming a
+studio nobody has heard of. **It was identified by rendering one bitmap and
+playing one sound file, in the first ten minutes, before anything was
+counted.** That is now the first instruction in §11.
 
 Three years of homebrew work on this platform — a Win16 OPL3 synthesizer, a
 media browser, and a native *Wolfenstein 3D* port — produced a large number of
@@ -22,7 +31,7 @@ is the whole point:
 
 | Mark | Means |
 |---|---|
-| **[N of 5]** | Measured on retail pressings. **Five are in hand and two are documented**; the denominator moves as more are opened. Older `[N of 3]` and `[N of 4]` marks that a new disc did not exercise are left where they are and re-declared as such rather than silently renumbered. |
+| **[N of 5]** | Measured on retail pressings. **Five are in hand and three are documented**; the denominator moves as more are opened. Older `[N of 3]` and `[N of 4]` marks that a new disc did not exercise are left where they are and re-declared as such rather than silently renumbered. |
 | **[authoring]** | Proven by writing code that runs on the machine and observing what it does. Real measurement, wrong direction — it says what the console does, not what a published disc contains. **To date the "machine" has been MAME's VIS driver, not silicon.** The console itself is genuinely scarce. |
 | **[unverified]** | From the Tandy SDK documents, and not measured at all. A hypothesis with a section number. |
 
@@ -165,6 +174,43 @@ cases. It is not on the disc, so it is in ROM. On the reading its name
 suggests it is Modular Windows' television-safe control library, and that is a
 name and two ordinals and no more.
 
+### **[3 of 5] The third retail pressing confirms §1 again and shows that the Windows kind is not uniform**
+
+[*The Secrets of Hosea Freeman*](https://github.com/vs-sr-dev/vis-thesecretsofhoseafreeman-doc),
+Tandy / **Top Ten Software**, 1992, 1,161 files, 236,496,896 declared bytes,
+**cut 1992-12-08, thirteen days after *Race the Clock* and by the same
+mastering house**:
+
+| | |
+|---|---|
+| NE binaries | **2** — `HOSEA.EXE` 49,680 B, and **`PLAYBACK.DLL` 28,832 B, the first `.DLL` on any VIS pressing** |
+| `HOSEA.EXE`'s module name | **`MM`**, and its `.DEF` DESCRIPTION is **`Multimedia`** — a reusable engine, renamed at mastering time |
+| `.INI` | 2 — `WIN.INI` 169 B and `SYSTEM.INI` 414 B |
+| how it is launched | `SYSTEM.INI` says `shell=hosea.exe`. **The title is the Windows shell, 2 of 2 NE pressings** |
+| how it puts pixels on screen | **it imports `DISPDIB`, in both binaries** — the first retail import anybody has found. See §5, and read the caveat there before quoting this |
+| how it reads input | **`HC` → `HCCONTROL`, by name**, 2 of 2 |
+| import table | DISPDIB, MMSYSTEM, HC, KERNEL, USER, GDI, PLAYBACK — and the DLL adds WIN87EM |
+| **`TVUI`** | **not imported.** 1 of 2 NE discs use it, so it is not universal |
+| what its vendor block names | **`minwin a:` then `opendoor.com`** — Modular Windows, then a **seven-byte** DOS program |
+| files containing a VIS-aware token | **4 of 1,161** — `CONTROL.TAT`, `HOSEA.EXE`, `PLAYBACK.DLL`, `SYSTEM.INI`, 79,412 B = **0.0339 %** |
+| compiler | **Borland C++ 1991**, both binaries — the same toolchain as *Sherlock*'s `SHI.EXE` |
+
+**So the platform ships both kinds, and the Windows kind is not one thing.**
+Two Windows titles: one imports `TVUI` and one does not; one reaches sound
+through MCI command strings and one calls `waveOut` directly; one goes through
+GDI and one ships its own DLL that reaches for `DispDib`. **Open question 8 —
+*does any other pressing contain an NE binary* — is answered twice over and is
+now the wrong question.** The question this disc creates is: *do any two
+Windows VIS titles use the same subset of the runtime?* On a sample of two, no.
+
+**And the third vendor block strengthens the third reading of the
+contradiction, the same way the second one did.** *Sherlock*'s program list is
+two DOS programs, *Race the Clock*'s is `minwin A:`, and this one is `minwin
+a:` **and then a seven-byte DOS stub that makes one undocumented `INT 2Fh`
+call into ROM and returns**. Three discs, three launch paths, all written in
+the same field (§2). Each disc says how it is launched, and no two say the same
+thing.
+
 ## 2. `CONTROL.TAT` — the vendor block, and the first thing to read [5 of 5]
 
 Every VIS disc carries a root file called **`CONTROL.TAT`**. It is small — 473,
@@ -173,8 +219,9 @@ this platform has to the CD-i pre-file-system region or the Amiga CD `.TM`
 block: a vendor-supplied structure that travels with the mastering chain rather
 than with the title.
 
-**[5 of 5]** The first **84 bytes are byte-identical on all five discs**, from
-five unrelated developers:
+**[5 of 5] — and now verified byte for byte rather than by digest, on three.**
+The first **84 bytes are byte-identical on all five discs**, from five
+unrelated developers:
 
 ```
 Copyright (c) 1992 Tandy Corporation. All Rights Reserved.    \0\0
@@ -191,6 +238,31 @@ Different studios, different subjects, different genres, same 84 bytes. **Hash t
 it is a two-second check and it is the platform's cheapest identity test, and
 it has now survived its first challenge from outside the reference-title
 corner of the library.
+
+> **[3 of 5] A sixth disc matches, and for the first time the bytes were put
+> side by side instead of their digest.** *The Secrets of Hosea Freeman*'s
+> `CONTROL.TAT` is 486 bytes and its leading 84 hash to
+> `ed9bfc904220e409f04c0772f1797ff7`. The third session also ran the comparison
+> this document has been describing rather than doing:
+>
+> ```
+> bytecross.py Hosea CONTROL.TAT  Race the Clock's  --limit 84   IDENTICAL
+> bytecross.py Hosea CONTROL.TAT  Sherlock's        --limit 84   IDENTICAL
+> bytecross.py Sherlock's         Race the Clock's  --limit 84   IDENTICAL
+> ```
+>
+> **Three pairwise comparisons, 84 of 84 bytes each, zero differing
+> positions.** And the whole-file comparison names where the shared part ends:
+> against *Race the Clock* the **first differing byte is offset 84 (`0x54`)**,
+> which is the first byte of the title field. Against *Sherlock* it is 85, only
+> because both titles begin with `S`.
+>
+> **The shared unit is therefore measured on both ends: bytes 0..83 are common
+> to three discs and bytes 84 onward are common to none** — 17.28 %, 17.76 %
+> and 17.39 % of three files a hash list says have nothing in common (§12).
+> [`bytecross.py`](https://github.com/vs-sr-dev/vis-thesecretsofhoseafreeman-doc/blob/master/tools/bytecross.py)
+> belongs to this document's orbit rather than to any one pipeline; copy it
+> into the next one, like `controltat.py` and `tzfield.py`.
 
 **[1 of 4] There is a tool for this now.**
 [`controltat.py`](https://github.com/vs-sr-dev/vis-sherlockholmes-doc/blob/master/tools/controltat.py)
@@ -268,11 +340,19 @@ Bible           minwin A:                    10   463    473    473  MATCH
 Fitness         minwin a:\                   11   463    474    474  MATCH
 Sherlock        A:MOUSE.COM|SHI.EXE          20   463    483    483  MATCH
 Race the Clock  minwin A:                    10   463    473    473  MATCH
-                                                                 5 of 5
+Hosea Freeman   minwin a:|opendoor.com       23   463    486    486  MATCH
+                                                                 6 of 6
 ```
 
 **`CONTROL.TAT` = 463 + the length of its NUL-terminated program list**, on
-every disc the platform has. The offsets agree independently: `Maketat` sits at
+every disc the platform has.
+
+> **[3 of 5] Six of six, and the sixth is the first sample outside the band the
+> model was fitted on.** *The Secrets of Hosea Freeman*'s list is
+> `minwin a:` NUL (10) plus `opendoor.com` NUL (13) = 23, and 463 + 23 = **486**
+> — a total length no VIS disc had had. A model that had only ever predicted
+> 473, 474 and 483 could have been a coincidence over three values; **486 is an
+> extrapolation and it lands exactly.** Treat the model as settled. The offsets agree independently: `Maketat` sits at
 `0x1AE` on *Race the Clock* and `0x1B8` on *Sherlock*, a difference of ten,
 which is 483 − 473. Two derivations, same answer.
 
@@ -290,6 +370,10 @@ and omitted `fdiv` at `0x0B0`; the tool found six.
 **What is still unknown is what `fdiv` means.** Four characters, 2 of 2, and
 nobody has hexdumped byte `0xB0` of the other three pressings. **That is now
 the cheapest check on the platform.**
+
+> **[3 of 5] Three of three, and still nothing.** *The Secrets of Hosea
+> Freeman* reads `fdiv` at `0x0B0` too. Three unrelated studios, three
+> pressings, four characters, no explanation. Two unopened pressings remain.
 
 **[5 of 5] The title field is at offset 0x54 and it is where leftovers live.**
 The five read:
@@ -349,9 +433,34 @@ too. **Whether the other three discs carry it is unknown and is a five-minute
 check** that would make it `[4 of 4]` — a platform-wide licensing stamp — or
 `[1 of 4]`, one publisher's lawyer. Those are very different findings.
 
+> **[3 of 5] Three of three. It is the stamp.** Same offset `0x14C`, same
+> wording, same `0xA0`, on *The Secrets of Hosea Freeman*. Three unrelated
+> studios inside twenty-seven days. Open question 7 closes on this half.
+
 **[1 of 4]** The twelve binary bytes at `0x98` on the fourth disc:
 `2F 3B 37 05 76 77 DD 2A DD 7F E3 8D`. Still unexplained, still different from
 every other sample. The byte at `0xC6` reads `0x00`.
+
+> **[3 of 5] The one byte of agreement is gone, and a different one appeared.**
+> A sixth sample:
+>
+> ```
+> Sherlock Holmes   2F 3B 37 05 76 77 DD 2A DD 7F E3 8D    0xC6 = 0x00
+> Race the Clock    2F EB 40 27 BA 6B CC 3B CC 6E F2 9C    0xC6 = 0x40
+> Hosea Freeman     C1 BE BF D8 05 99 33 C4 33 91 0D 63    0xC6 = 0x00
+> ```
+>
+> **The first byte is not `2F` here; it is `C1`.** This document recorded that
+> agreement *"rather than built on"*, which was the right decision.
+>
+> **But index into the twelve bytes from 0 and byte 6 equals byte 8 on all
+> three, with byte 7 between them and different** — `DD 2A DD`, `CC 3B CC`,
+> `33 C4 33`, at offsets `0x9E`, `0x9F`, `0xA0`. Stated properly: a *named*
+> pair of positions agrees on three discs with probability (1/256)³, and there
+> are C(12,2) = 66 pairs to choose from, so the chance that *some* pair agrees
+> on all three is about **1 in 254,000**. That is one observation on three
+> samples, not a finding. **Three more samples make it or kill it, and two
+> pressings are unopened.**
 
 **[authoring]** The block can be **cloned from a retail disc onto a homebrew one
 without recalculating anything**. The twelve binary bytes it carries have never
@@ -428,6 +537,33 @@ collection and moves the difficulty somewhere else entirely — into the runtime
 >
 > Add `.AVI` to the expectation list, with that caveat attached.
 
+> **[3 of 5] The third disc scores six of eleven, the best yet, and it is the
+> first with a `.DLL` — and its extensions lie.**
+>
+> | ext | files | bytes | share |
+> |---|---:|---:|---:|
+> | `.WAV` | 524 | 123,570,715 | 52.7373 % |
+> | **`.VID`** | **59** | **75,477,908** | **32.2123 %** |
+> | **`.BID`** | **546** | **35,061,657** | **14.9635 %** |
+> | *(none)* | 26 | 123,904 | 0.0529 % |
+> | `.EXE` (NE) | 1 | 49,680 | 0.0212 % |
+> | **`.DLL` (NE)** | **1** | **28,832** | **0.0123 %** |
+> | `.INI` | 2 | 583 | 0.0002 % |
+> | `.TAT` | 1 | 486 | 0.0002 % |
+> | `.COM` | 1 | 7 | 0.0000 % |
+>
+> **Census by the first four bytes, not by the name.** `.BID` is **546 Windows
+> DIBs**, every one beginning `BM`, under an extension that is neither `.BMP`
+> nor `.DIB`. `.WAV` and `.VID` are **the same RIFF container with two
+> different form types** — 524 + 59 = 583, exactly the RIFF count. And the 26
+> files with no extension at all are a bytecode.
+>
+> **A census keyed on four bytes will split `BM` into groups**, because bytes 2
+> and 3 are the low half of the file-length field: on this disc that put 532
+> files of 65,078 bytes in one group and the other fourteen elsewhere, and the
+> pre-briefing reported 540 and concluded six `.BID` were "something else".
+> **All 546 are `BM`.** Key the census on the *signature*, not on four bytes.
+
 ## 4. Census the disc before reading any of it
 
 Unchanged from the other checklists, and the passes pay for themselves here too:
@@ -469,6 +605,73 @@ Any ISO 9660 reader will mark those dates invalid and none will say what they
 are. `tzfield.py` will.
 [`tzfield.py`](https://github.com/vs-sr-dev/vis-racetheclock-doc/blob/master/tools/tzfield.py)
 
+> **[3 of 5] A second Meridian pressing. Two fingerprints reproduce exactly, a
+> third one is new, and the fourth one's DESCRIPTION is wrong.**
+> *The Secrets of Hosea Freeman* names `MERIDIAN_DATA_CD_PUBLISHER` in the same
+> field. **Open question 13 turns three facts about one disc into facts about a
+> mastering house.**
+>
+> **One — `MD20` at LBA 15.** Present, and it occurs **exactly once** in the
+> whole 236,804,096-byte image:
+>
+> ```
+> 4d443230 0dc30100 0001c30d 65380000 00003865 00400000 00004000 00080000
+>  M  D  2  0   115,469      14,437      16,384      2,048
+> ```
+>
+> **Two — the free-extent record, and this time somebody read the address the
+> `MD20` record gives.** LBA **115,469**, sixteen non-zero bytes in a run of
+> zeroes:
+>
+> ```
+> 15c30100 0001c315   05020000 00000205   08c10100 0001c108
+>   115,477              517                 114,952
+>
+> 114,952 + 517 = 115,469 = the record's own address
+> ```
+>
+> **The same arithmetic as *Race the Clock*'s 183,623 + 518 = 184,141**, and
+> `sectormap.py` independently reports an unclaimed run of 525 sectors starting
+> at exactly LBA 114,952. **This is the fingerprint that had never been checked
+> and it is exact.**
+>
+> **Three — a free-space bitmap sector, which this section did not know
+> about.** LBA **115,476**, eight sectors after the free-extent record, holds
+> 65 non-zero bytes at offsets 57..121: sixty-four `0xFF` and a trailing
+> `0xF8`. That is **517 set bits, counted** — the run length again, in a third
+> encoding. **Look for it on the next Meridian disc: it is at (free-extent LBA
+> + 7).**
+>
+> **Four — the hundredths counter, whose description does not survive
+> division.** On this disc `tzfield.py` reports 86 distinct values on 1,161
+> file records, and **997 of the 1,161 carry the single value 69 (`0x45`)**:
+>
+> ```
+> under a uniform counter over 0..99 with 1,161 draws
+>   expected values missing        = 100 x 0.99^1161 = 0.000855
+>   expected count of any one value = 11.61
+>   observed count of the value 69  = 997          (85.8742 %)
+> ```
+>
+> **Fourteen missing values is five orders of magnitude from the expectation,
+> and one value taking 86 % of the records is not a counter.** What the field
+> looks like instead is **two populations**: a constant `0x45` on 997 records,
+> and 164 records spread over 85 other values — and *those* 164 are consistent
+> with a counter, because 100 × (1 − 0.99¹⁶⁴) = 80.8 expected distinct against
+> 85 observed.
+>
+> **And the same shape is in this section's own numbers for *Race the
+> Clock*:** it records the commonest offset as `GMT+17:15` on **2,171 of
+> 3,384** file records, which is 64.16 % on the same value 69. **Neither disc's
+> field is uniform. "Exactly 100 values, every one of 0..99" is true of that
+> disc and it was never divided by anything.**
+>
+> This is a correction to a *description*, not a demotion of the fingerprint.
+> Two of the four fingerprints are exact on two discs, the third is new and
+> exact, and the fourth is real but is not a hundredths counter as written.
+> **The all-even seconds field remains exact and is the strongest of the four:
+> 3,625 of 3,625 there and 1,161 of 1,161 here.**
+
 ## 5. The display path, and the flag that was read wrong for a session
 
 **[unverified]** The SDK documents a set of display modes reached through
@@ -505,6 +708,45 @@ learn that commercial titles used one of them.
 > so what this establishes is that **a retail title authored its full-screen
 > art at twice the documented horizontal resolution**, and not what the screen
 > did with it. **A column worth keeping: interface art resolution.**
+
+> **[3 of 5] The first retail `DISPDIB` import — and it is still not an answer
+> to open question 2.** *The Secrets of Hosea Freeman* imports `DISPDIB`
+> ordinal 1 with three fixups in `HOSEA.EXE`, **and its own `PLAYBACK.DLL`
+> imports it too.** Both binaries reach for the direct `0xA000` path.
+>
+> **Read the next paragraph before quoting the one above.** The question this
+> section asks is *which display mode*. `DispDib` is the fast direct path;
+> `EnterDVA` and the nine `DVA_MODE_*` constants are a different API. On that
+> disc:
+>
+> ```
+> DISPDIB entries imported              ordinal 1, and only ordinal 1
+> EnterDVA anywhere in 1,161 files      0
+> DVA_MODE anywhere                     0
+> VGA mode-set byte sequences           0 in 234,313,772 bytes
+> ```
+>
+> **Nine documented, one driven, still ZERO observed.** Nobody has read what is
+> passed to ordinal 1, and it would take one disassembly of three call sites.
+>
+> **What is new is a measurement next to the question, not an answer to it.**
+> That disc's 59 films carry their palettes as **six-bit VGA DAC values,
+> 0..63** — the largest component measured is 45 — while its 546 `.BID` bitmaps
+> carry **eight-bit Windows palettes**, reaching 182. The same photograph
+> appears in both formats with identical palette indices, and expanding the
+> film's entry with `v << 2 | v >> 4` turns 45 into 182 exactly.
+> **Two picture paths in one product, each carrying the palette convention of
+> the path it takes.** That is what a title looks like when one of its paths
+> goes to hardware. It says the direct path is used; it says nothing about
+> which mode.
+>
+> **And a warning for whoever writes the reader.** The same disc's `.BID`
+> bitmaps declare a **positive `biHeight` on 546 of 546 — bottom-up — and store
+> their scanlines top-down.** Every arithmetic check closes either way: file
+> length, stride, `biSizeImage`, all exact on 532 files in both readings. It
+> was caught by rendering one image and reading the letters on a road sign.
+> **On this platform, render the art and look at it; the header is not
+> load-bearing.**
 
 **[authoring]** The two ways to get pixels onto the screen, and what each costs:
 
@@ -582,6 +824,42 @@ play it.** Whether any of them do is unmeasured.
 > eight `.WAV` plus a 515-byte `WAVE` resource inside the executable.
 > **22,050 Hz on 2 of 2 discs and on every sample either of them carries.**
 
+> **[3 of 5] The three numbers again, sixteen bits for the first time, and a
+> retail title that calls `waveOut` by name.**
+>
+> *The Secrets of Hosea Freeman* carries `channel=7  port=220  int=7` under
+> `[vwavmidi]`, with `wave=vwavmidi.drv` and `[mci] WaveAudio=mciwave.drv`.
+> **Three discs, three publishers, the same three numbers.** Treat them as
+> settled.
+>
+> **And the disc is 65.3623 % digitised speech**, which is the most spoken
+> object the platform has produced: 524 `.WAV` totalling 123,570,715 B and
+> **46 min 38 s**, plus 29,582,192 B inside 49 of its 59 films — 57 min 49 s of
+> narration in all.
+>
+> **Sixteen bits, which is new.** Both earlier discs are 8-bit. This one is
+> **PCM 22,050 Hz 16-bit mono on 522 of its 524 `.WAV`** and on 49 of 49 films
+> with sound. **And two files break the sample rate**: one at 44,100 Hz 8-bit
+> and one at 44,100 Hz 16-bit. So the clause is now *22,050 Hz on 3 of 3 discs
+> and on 522 of 524 samples of the third*, which is a different sentence from
+> the one above and is why it is written out.
+>
+> **The `waveOut` clause gets its sharpest retail counter-example.** This
+> section says `[authoring]` that the `waveOut` route through MMSYSTEM *"does
+> not work"*. *Race the Clock* went round it with MCI command strings. **This
+> disc's `PLAYBACK.DLL` names `waveOutOpen`, `waveOutPrepareHeader`,
+> `waveOutWrite` and `waveOutUnprepareHeader` in its string table**, and
+> `HOSEA.EXE` carries `PlayWavBuffer: Unable to open waveform output device.`
+> and `Failed to write data to waveform output device.` — the error text of a
+> program that makes those calls itself.
+>
+> **That is not proof the calls succeed on silicon and nothing on a disc can
+> be.** It is a mastered retail product with 57 minutes of speech and no other
+> route to a speaker. **The qualification this section already carries — that
+> the measurement was made against whatever driver the homebrew environment
+> had, and that the retail driver `vwavmidi.drv` is a Tandy one that is not on
+> any disc — is now the load-bearing sentence, not a footnote.**
+
 **[authoring]** Two timing traps, and they are the same trap twice:
 
 - **`timeGetTime` returns at half rate and `timeBeginPeriod` is not honoured.**
@@ -614,6 +892,11 @@ Three quirks, all of which cost real time:
   > modules and makes 89 relocation fixups, of which **exactly one is by name:
   > `HC` → `HCCONTROL`.** The detector fired on the first retail import table
   > anybody has been able to read, which is also the first one that exists.
+  > **[3 of 5] Two of two.** *The Secrets of Hosea Freeman*'s `HOSEA.EXE`
+  > imports `HC` → `HCCONTROL` by name, with three fixups, out of 349
+  > relocation records. **The detector has now fired on every VIS import table
+  > that exists**, and the first sentence anybody heard off that disc is a
+  > narrator saying *"Then, press A."*
 - **`hcGetCursorPos` must be polled**; the cursor needs suppressing in three
   separate places to stay hidden.
 - **There is no `WM_KEYUP` and no auto-repeat.** Anything that needs held-button
@@ -674,6 +957,29 @@ it before disassembling anything.
 > described here is exactly what happened. Either the ROM carries `WIN87EM`
 > or the note is over-stated. **The disc cannot say which, and this is the
 > sharpest open question either documented pressing has produced.**
+>
+> **[3 of 5] Two of two, two publishers, two compilers.** *The Secrets of Hosea
+> Freeman*'s `PLAYBACK.DLL` imports `WIN87EM` and **that disc ships no
+> `WIN87EM.DLL` either** — its only `.DLL` is `PLAYBACK.DLL` itself. Its data
+> segment carries **Borland's** floating-point message table
+> (`Floating Point: Square Root of Negative Number`, `Invalid`, `DeNormal`,
+> `Divide by Zero`, `Overflow`, `Underflow`, `Inexact`, `Unemulated`) where
+> *Race the Clock* carries Microsoft C's `M6101: MATH`. **Same mechanism, two
+> toolchains, so it is not one compiler's quirk.** Two mastered retail products
+> that cannot load without a DLL this document says the machine does not have.
+> Still not proof — a disc cannot say what is in a ROM — but three pressings in
+> and the evidence only accumulates in one direction.
+>
+> **[3 of 5] And a defect in the tool this section prescribes.** The branch
+> above, `(e_cp − 1) × 512 + e_cblp == file length`, is the test for a binary
+> that turns out to be **MZ**. Run on an **NE** binary, `mz.py` prints
+> `THERE IS DATA BEYOND THE DECLARED IMAGE` — true and worthless, because the
+> MZ header describes only the DOS stub and the data beyond it is the program.
+> On *Hosea Freeman* it reads 578 against a 49,680-byte file and 592 against a
+> 28,832-byte one, and **neither figure equals its own `e_lfanew`** (`0x250` and
+> `0x090`), so the stub arithmetic is not a route to the NE offset either.
+> **The tool should refuse, or qualify, when `e_lfanew` points at a `NE`
+> signature.**
 >
 > [`mz.py`](https://github.com/vs-sr-dev/vis-sherlockholmes-doc/blob/master/tools/mz.py)
 > and
@@ -761,10 +1067,45 @@ measure whether it is.**
 > and the wrong order of magnitude. It is one twenty-eight-second hash pass and
 > on this platform it can be four fifths of the object.
 
+> **[3 of 5] The third disc obeys the prediction on the mean and breaks it on
+> the extreme, for the first time.** *The Secrets of Hosea Freeman*'s 59 films
+> are `RIFF`/`ANIM` and **contain no compression at all**: each frame is a raw
+> 8-bit rectangle blitted at (x, y) onto a framebuffer that persists between
+> chunks. **76 frames of 8,040 are full-screen** — 0.9453 %, and they are
+> exactly the 76 that carry a palette; the other 7,964 are small windows, the
+> commonest being **92 × 59 on 4,989 frames**, which is a talking head moving
+> inside a photograph of a room that never redraws. That is this section's
+> paragraph expressed as a codec.
+>
+> | | |
+> |---|---|
+> | 1× Mode 1 sustained rate | 153,600 B/s |
+> | mean, the 49 films with sound | 100,323.6 B/s = **0.6531×** |
+> | mean, the 10 silent films, timed from `RATE` | 76,008.7 B/s = **0.4948×** |
+> | **worst single film**, `STORY04/VID035.VID` | **183,918.6 B/s = 1.1974×** |
+>
+> **One film asks for more than the mechanism can deliver.** *Sherlock*'s worst
+> clip was 0.43× and *Race the Clock*'s 0.87×. Either it stutters, or it is
+> buffered ahead, or its declared rate is not what the player uses — and the
+> disc cannot say which.
+>
+> **And the two populations are timed by different instruments, which is why
+> they are two rows.** Films with sound can be timed from their audio byte
+> rate; silent ones only from a declared field. Averaging them would be a
+> figure about nothing.
+>
+> **Duplication is 6.6922 % and it is sound, not pictures.** 1,013 distinct
+> sha1 of 1,161 files; 148 redundant copies totalling 15,680,650 B, of which
+> **106 are `.WAV` and 42 are `.BID`**. A narration file that belongs to two
+> rooms keeps its number and is written into both rooms' directories — 524
+> `.WAV` carry only 418 distinct `W2216nnn` numbers, and 524 − 418 = 106
+> exactly. **Three discs, three orders of magnitude, same design signature:
+> 1.1024 %, 80.2861 %, 6.6922 %.**
+
 ## 10. Baselines, so you can tell signal from noise
 
-*Five discs are in hand and **two** are documented. Their rows are filled from
-measurement; the other three still have only what §2 gave up.*
+*Five discs are in hand and **three** are documented. Their rows are filled from
+measurement; the other two still have only what §2 gave up.*
 
 | Disc | Year | Studio | `Maketat` | TAT len | Title field | Files | Declared bytes | NE binaries | Imports `HC.DLL` | DVA mode | Digitised audio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -773,6 +1114,7 @@ measurement; the other three still have only what §2 gave up.*
 | Fitness Partner | 1992/93 | Computer Directions | 1(13) 9-Oct-92 | 474 | `FITNESS PARTNER V.90 …` | — | — | — | — | — | — |
 | **[Sherlock Holmes: Consulting Detective, Vol. I](https://github.com/vs-sr-dev/vis-sherlockholmes-doc)** | **1992** | **ICOM Simulations** | **1(12) 31-Aug-92** | **483** | **`Sherlock Holmes Volume I - ICOM Simulations`** | **193** | **445,760,838** | **0** | **n/a — no import table** | **none; VGA mode 13h via `INT 10h`** | **yes, 143,276,490 B of 22,050 Hz PCM** |
 | **[Race the Clock](https://github.com/vs-sr-dev/vis-racetheclock-doc)** | **1992** | **Mindplay / Methods & Solutions** | **1(12) 31-Aug-92** | **473** | **`Race the Clock(TM) by Mindplay, Tucson, Arizona, (C) 1992`** | **3,625** | **374,094,820** | **1** | **yes — `HC.HCCONTROL`, by name** | **none; MCI and GDI, no `DISPDIB`** | **yes, 53,972,192 B of 22,050 Hz PCM** |
+| **[The Secrets of Hosea Freeman](https://github.com/vs-sr-dev/vis-thesecretsofhoseafreeman-doc)** | **1992** | **Top Ten Software** | **1(13) 9-Oct-92** | **486** | **`Secrets of Hosea Freeman - Top Ten Software`** | **1,161** | **236,496,896** | **2** | **yes — `HC.HCCONTROL`, by name** | **none observed; but it imports `DISPDIB` in both binaries** | **yes, 153,152,907 B of 22,050 Hz PCM, 16-bit** |
 
 Two columns this disc made me want, which is what the instruction above says
 to do:
@@ -781,6 +1123,7 @@ to do:
 |---|---|---|
 | Sherlock Holmes | **`A:MOUSE.COM` then `SHI.EXE`** — two, both real-mode DOS | **1 of 193** (`CONTROL.TAT`), 483 B of 445,760,838 = **0.000108 %** |
 | **Race the Clock** | **`minwin A:`** — one, the Modular Windows kernel on the CD | **4 of 3,625** (`CONTROL.TAT`, `RTC.EXE`, both `.INI`), 137,430 B = **0.0367 %** |
+| **Hosea Freeman** | **`minwin a:` then `opendoor.com`** — two: Modular Windows, then a **seven-byte** DOS stub | **4 of 1,161** (`CONTROL.TAT`, both binaries, `SYSTEM.INI` — `WIN.INI` carries no token), 79,412 B = **0.0339 %** |
 
 Both are cheap on any pressing and both separate this disc from what §1
 expected, which is the test for keeping a column. **With a second row they
@@ -793,11 +1136,31 @@ Three more columns the second disc made me want:
 |---|---|---|---|
 | Sherlock Holmes | 119,618 B = **0.0268 %** | 7 files, 4,913,992 B, **1.1024 %** | two `.DIB`, 90 × 90 |
 | **Race the Clock** | 136,192 B = **0.0364 %** | 3,601 files, 300,346,116 B, **80.2861 %** | three `.DIB` at **640 × 400**, one at 480 × 300 |
+| **Hosea Freeman** | 78,519 B = **0.0335 %** | 148 files, 15,680,650 B, **6.6922 %** | **532 `.BID` at 320 × 200**, of 546 |
 
-**Both discs put their program at three hundredths of one per cent of
-themselves**, which is now the most stable number on the platform and the one
-that says what a VIS title actually is: a large pile of media addressed by a
-very small Windows or DOS program that leans on a runtime in ROM.
+**All three discs put their program at three hundredths of one per cent of
+themselves** — 0.0268 %, 0.0364 %, **0.0335 %** — which is the most stable
+number on the platform and the one that says what a VIS title actually is: a
+large pile of media addressed by a very small Windows or DOS program that leans
+on a runtime in ROM.
+
+Two more columns the third disc made me want. The first because the platform
+now has three moving-picture formats and no two share anything; the second
+because two retail discs have each handed this collection a private ROM API
+number and no way to look either up.
+
+| Disc | Moving pictures | Compression | Undocumented ROM call it makes |
+|---|---|---|---|
+| Sherlock Holmes | `.IMV`, ICOM's own, 157 files, 429,867,008 B | its own | **`INT 10h AH=50h, AL=01, DL=00`** |
+| Race the Clock | `.AVI`, Video for Windows 1.0, 1,208 files, 358,400,376 B | `BI_RLE8` | none found |
+| **Hosea Freeman** | **`.VID`, `RIFF`/`ANIM`**, 59 files, 75,477,908 B | **none, anywhere on the disc** | **`INT 2Fh AH=81h, AL=11h`**, in a seven-byte program named in its vendor block |
+
+**Three publishers, three formats, three toolchains, three launch paths.** The
+one thing this document used to be able to say they shared was fifteen frames a
+second — and that is now false: `RATE` on the third disc reads **10 on 46 of 59
+films**, 15 on 5, 12 on 5 and 8 on 3, and the real rate measured against the
+audio byte rate runs from 3.4 to 18.1. **The pre-briefing that read one file and
+found 15 was about to make it three of three.** Read the field on every file.
 
 Add a column when a disc makes you want one; delete any that never separates two
 titles.
@@ -810,6 +1173,17 @@ rewrite it.
 
 **[1 of 4] The first documented disc exercised this list and it survived, with
 one branch added at step 6.**
+
+**[3 of 5] And the third disc added a step 0, because it had to.**
+
+> **0. Render one picture and play one sound, and send both to somebody who
+> might recognise them, before counting anything.** *The Secrets of Hosea
+> Freeman* arrived from an owner who said he had no idea what it was, and the
+> file system offered thirty-one directories called `STORYnn`. **Ten minutes
+> in, a rendered `.BID` said `Welcome to New Bedford, Massachusetts` and a
+> `.WAV` said "Then, press A."** Every table in that repository was written
+> afterwards and none of them could have produced either sentence. The reply
+> arrives while you do the rest, so the cost is zero.
 
 1. **Track layout and dump form**, before the image.
 2. **`CONTROL.TAT` first.** Hash the leading 84 bytes against
@@ -877,6 +1251,49 @@ program list. The 84-byte block is the shared unit and no file-level list will
 ever see it. What the fifth sample did produce is arithmetic: **473 + (program
 list length − 10)** predicts all five total lengths exactly (§2).
 
+**[3 of 5] A third zero — and the test this section has been asking for since
+before the first VIS pipeline has finally been run.**
+`vis-thesecretsofhoseafreeman-doc/notes/sha1-all.txt` — 1,161 records,
+234,313,772 bytes, **1,013 distinct hashes**. Crossed at file granularity
+against 87 repositories and 390 hash lists: **0 hits.** Three VIS discs, three
+zeroes: 0 of 186, 0 of 1,314, 0 of 1,013.
+
+**No tool in any of the three VIS toolboxes did the byte-level comparison, so
+the third session wrote one.**
+[`bytecross.py`](https://github.com/vs-sr-dev/vis-thesecretsofhoseafreeman-doc/blob/master/tools/bytecross.py)
+holds two files in memory, walks them, and prints the common prefix, the common
+suffix and every differing offset; it exits 0 when identical and 1 when not.
+Three pairs were run across three discs, and **two of the three are the case
+this section has been describing in the abstract:**
+
+```
+WIN.INI       Hosea vs Race the Clock   169 B and 169 B
+              common prefix 132   common suffix 36   DIFFERING POSITIONS: 1
+              offset 132 (0x0084)   '1' against '0'   -- the StupidMode digit
+
+SYSTEM.INI    Hosea vs Race the Clock   414 B and 596 B
+              common prefix 25   -- "[boot]", a newline and "shell="
+              then each disc names its own program
+
+CONTROL.TAT   all three pairs, first 84 bytes           IDENTICAL
+              whole file, Hosea vs Race the Clock       first difference at 84
+```
+
+**Two unrelated studios, thirteen days apart, shipped the same 169-byte
+`WIN.INI` with one character changed.** A file-level hash list crosses to
+nothing on it. **That is the thesis of this section, with an offset attached**,
+and it is now measured rather than predicted.
+
+**What the template is not is a licence to read an `.INI` as intent.** That
+`WIN.INI` registers `AVI=AVIVideo` and tunes `[MCIAVI]` on a disc with **zero**
+`.AVI` files, so at least part of the AVI configuration on *Race the Clock*
+travels with the template rather than with the title. See open question 14:
+**that disc really does ship 1,208 AVI files and really did tune the player;
+what weakens is the `.INI` as evidence of a choice.** With two samples the
+`[MCIAVI]` block cannot be attributed either way, because the one byte that
+differs is not in it. **A third Windows VIS `WIN.INI` settles it and two
+pressings are unopened.**
+
 **[1 of 4] The first hash list exists, and it crossed to zero.**
 `vis-sherlockholmes-doc/notes/sha1-all.txt` — 193 records, sizes summing to
 445,760,838, **186 distinct hashes**. Crossed at file granularity against 75
@@ -905,17 +1322,47 @@ waste.
 
 ## Open questions
 
-*Two retail discs have now been documented. Each question below carries what
+*Three retail discs have now been documented. Each question below carries what
 each did to it.*
 
 1. **How many `Maketat` versions are there, and over what dates?**
+   **[3 of 5] The second build gets its first documented sample.**
+   *The Secrets of Hosea Freeman* is **`1(13) 9-Oct-92`**, so the split across
+   six discs in hand is **4 : 2** and the other `1(13)`, *Fitness Partner*, is
+   still unopened. The ordering is the interesting part: the two `1(12)` discs
+   were cut 1992-11-11 and 1992-11-24 with a build superseded seven weeks
+   earlier, and **this one, cut two weeks after those, is the first to use the
+   newer tool.** Its own file records show authoring beginning 1992-09-10,
+   a month before the `1(13)` build was stamped — so a studio works, and
+   masters with whatever Tandy sent last.
    **[2 of 5] Converging harder.** Two builds across five discs —
    `1(12) 31-Aug-92` on Atlas, Bible, Sherlock and **Race the Clock**,
    `1(13) 9-Oct-92` on Fitness. Four of five on the older build, and the two
    documented pressings were cut 1992-11-11 and 1992-11-24 with a tool build
    a third disc had already superseded seven weeks earlier. Still costs
    nothing per disc.
+
+   > **And a third date source nobody had read.** `iso9660.py --dates` on the
+   > third disc prints **1,133 distinct file-record timestamps over 1,193
+   > records**, running 1992-09-10 21:19:40 to **1992-12-07 18:04:05 — seven
+   > hours and fifty-seven minutes before that disc's own volume-creation
+   > stamp.** §4 calls two independent dates a luxury; there are three, and the
+   > third dates the *authoring* rather than the pressing, to the day, over a
+   > thousand times. Read it on every disc.
 2. **Does any commercial title use a display mode other than 320×200×8?**
+   **[3 of 5] The first retail `DISPDIB` import, and it still does not close.**
+   *The Secrets of Hosea Freeman* imports `DISPDIB` ordinal 1 with three fixups
+   in `HOSEA.EXE` **and imports it again in its own `PLAYBACK.DLL`.** That is
+   the first commercial title anybody has found reaching for the direct
+   `0xA000` path. **It is not an answer.** The question is *which mode*, and on
+   that disc `EnterDVA` occurs **0** times in 1,161 files, `DVA_MODE` **0**,
+   VGA mode-set sequences **0** in 234,313,772 bytes, and the only `DISPDIB`
+   entry imported is ordinal 1. **Nine documented, one driven, still ZERO
+   observed.** The nearest thing to evidence is a palette: that disc's film
+   frames carry six-bit VGA DAC values while its bitmaps carry eight-bit
+   Windows ones, which says a hardware path is in use and says nothing about
+   which mode. **One disassembly of three call sites would close this, and
+   three sessions have now not done it.**
    **[2 of 5] Still does not close, from a second direction.** *Race the
    Clock* imports no `DISPDIB`, never calls `EnterDVA`, names
    `display.drv=vga.drv` and goes through MCI and GDI — and its full-screen
@@ -933,6 +1380,19 @@ each did to it.*
    knows what it is. **It is the single most machine-specific instruction
    found on a retail VIS disc so far** and identifying it needs a VIS BIOS.)*
 3. **Does any commercial title use the DAC?**
+   **[3 of 5] A third disc, the same three numbers, and the first one to call
+   `waveOut` by name.** *The Secrets of Hosea Freeman* configures
+   `channel=7 port=220 int=7` under `[vwavmidi]` — three discs, three
+   publishers, identical — and carries **153,152,907 bytes of digitised speech,
+   65.3623 % of its content and 57 min 49 s**, which makes it the most spoken
+   object on the platform. **It is also the first 16-bit audio**: PCM 22,050 Hz
+   16-bit mono on 522 of its 524 `.WAV` and on 49 of 49 films with sound, where
+   both earlier discs are 8-bit. And its `PLAYBACK.DLL` names
+   `waveOutOpen`, `waveOutPrepareHeader`, `waveOutWrite` and
+   `waveOutUnprepareHeader` in its string table. **So: a retail title reaches
+   the DAC through MMSYSTEM's `waveOut`, the API §6 says `[authoring]` does not
+   work, with an hour of speech and no other route.** A disc cannot say whether
+   the calls succeed; it can say that a mastered product depends on them.
    **[2 of 5] Closes further, and the second disc answers the half the first
    one left.** *Race the Clock* carries 53,972,192 bytes of 22,050 Hz PCM and
    its `SYSTEM.INI` configures the wave driver at **`port=220 channel=7
@@ -952,12 +1412,28 @@ each did to it.*
    *the VIS DAC* is still open, and it is a different question from whether
    one ships PCM.
 4. **What do the twelve binary bytes in `CONTROL.TAT` do?**
+   **[3 of 5] A sixth sample. The one byte of agreement is gone and a
+   different one is there.** Hosea Freeman:
+   `C1 BE BF D8 05 99 33 C4 33 91 0D 63`, `0xC6` = `0x00`. **The first byte is
+   `C1`, not `2F`.** But **byte 6 equals byte 8 on all three discs** —
+   `DD 2A DD`, `CC 3B CC`, `33 C4 33` at offsets `0x9E`..`0xA0` — which is
+   about a 1-in-254,000 coincidence once you allow for choosing among 66 pairs
+   of positions. One observation, three samples, two unopened discs. See §2.
    **[2 of 5] A fifth sample, still unexplained.** Sherlock:
    `2F 3B 37 05 76 77 DD 2A DD 7F E3 8D`. Race the Clock:
    `2F EB 40 27 BA 6B CC 3B CC 6E F2 9C`. The first byte is `2F` on both,
    which is one byte of agreement and is recorded rather than built on. The
    byte at `0xC6` is `0x00` and `0x40` respectively.
 5. **How much of a VIS disc is the product, and how much is Windows?**
+   **[3 of 5] The third answer is the first non-zero, and it is 0.0123 %.**
+   *The Secrets of Hosea Freeman* is the first VIS pressing to ship any Windows
+   binary that is not the title itself: **`PLAYBACK.DLL`, 28,832 bytes, the
+   first `.DLL` on the platform.** It is the publisher's own code rather than
+   redistributed Microsoft runtime, so the answer to the question as framed is
+   **still 0 % is Windows** — but the shape has changed: a title can now ship a
+   Win16 module, and this one does, and every other module it imports
+   (`KERNEL`, `USER`, `GDI`, `MMSYSTEM`, `DISPDIB`, `HC`, `WIN87EM`) is in ROM
+   and not on the disc. The product is **0.0335 %** program and the rest media.
    **[2 of 5] The second answer is a different zero, and having two is what
    makes it a platform result.** On *Race the Clock* every Windows module is
    in ROM — `SYSTEM.INI` names twenty-six and **twenty-five are not on the
@@ -985,6 +1461,12 @@ each did to it.*
 
 7. **Does any other disc's `CONTROL.TAT` carry the ATTENTION statement, and
    does any other name two programs?**
+   **[3 of 5] CLOSES, both halves.** *The Secrets of Hosea Freeman* carries the
+   ATTENTION statement at `0x14C`, same wording, same `0xA0` — **3 of 3, so it
+   is a platform-wide licensing stamp and not one publisher's lawyer.** And it
+   names **two** programs, `minwin a:` and `opendoor.com`, which is the second
+   disc to name two and the first to name Modular Windows plus something else.
+   The length model handles both cases and is 6 of 6 (§2).
    **[2 of 5] Half closed.** *Race the Clock* carries the ATTENTION statement
    at `0x14C`, with the same `0xA0` non-breaking space between `System` and
    `Title` — **2 of 2 on the discs anybody has looked at**, which is starting
@@ -993,6 +1475,14 @@ each did to it.*
    which is a better answer than "a second program name": the total is
    `463 + list length` on every disc, however many programs are in the list.
 8. **Does any of the other three pressings contain an NE binary?**
+   **[3 of 5] CLOSES, twice over, and is replaced.** *The Secrets of Hosea
+   Freeman* has **two** — and the second is a `.DLL`, which no VIS pressing had
+   ever shipped. The NE/MZ split across three documented discs is 0, 1, 2.
+   **The replacement question is the one the third disc creates: do any two
+   Windows VIS titles use the same subset of the runtime?** On a sample of two,
+   no — `TVUI` on one and not the other, MCI strings on one and `waveOut` on
+   the other, GDI on one and `DispDib` on the other. **The platform ships both
+   kinds and the Windows kind is not one thing.**
    **[2 of 5] The question is now the interesting one rather than the
    cheap one.** *Race the Clock* does, and it is the Modular Windows
    application §1 always described. So the platform ships both kinds and the
@@ -1004,6 +1494,16 @@ each did to it.*
    palettised. If a second VIS disc from a different publisher carries one,
    it is a platform component; if not, it is ICOM's. `imv.py --validate`
    answers it in a second.
+   **[3 of 5] A second negative, and the question is replaced by a better
+   one.** *The Secrets of Hosea Freeman* carries no `.IMV` either. **Two discs
+   against, two unopened — `.IMV` is ICOM's.** What replaces it: **the platform
+   has three moving-picture formats on three pressings and they share
+   nothing.** Not a container, not a codec, not a compression scheme — the
+   third one has no compression at all — and **not even a frame rate.** `RATE`
+   on the third disc's 59 films reads 10 on 46, 15 on 5, 12 on 5 and 8 on 3,
+   and measured against the audio byte rate the real rate runs 3.4 to 18.1
+   frames a second. The "fifteen frames a second on all three" reading came
+   from reading one file of fifty-nine.
    **[2 of 5] The second disc carries none.** *Race the Clock* has six
    extensions and `.IMV` is not among them. One disc against, three unopened.
 
@@ -1015,18 +1515,46 @@ each did to it.*
     so it is in ROM. A ROM dump with a resident-name table settles it in a
     minute; three unopened pressings would say whether every Windows VIS title
     uses it.
+    **[3 of 5] Answered on the half a disc can answer: it is not universal.**
+    *The Secrets of Hosea Freeman* is a Modular Windows title with two NE
+    binaries and **imports no `TVUI` at all.** 1 of 2 Windows VIS titles use
+    it. What it *is* still needs a ROM.
 11. **Does the ROM carry `WIN87EM`?** A retail title imports it and does not
     ship it, and §8 says the machine does not have it. One of those three is
     wrong. **The sharpest open question either documented pressing has
     produced.**
+    **[3 of 5] Two of two, and now across two compilers.**
+    *The Secrets of Hosea Freeman*'s `PLAYBACK.DLL` imports `WIN87EM` and the
+    disc ships no `WIN87EM.DLL`. Its floating-point message table is
+    **Borland's** where *Race the Clock*'s is **Microsoft C's**, so the
+    mechanism is not one toolchain's quirk. **Two publishers, two compilers,
+    two mastered products that cannot load without a DLL this document says the
+    machine lacks.** Still not proof, and still the sharpest question here.
 12. **What is `fdiv` at `0x0B0` in `CONTROL.TAT`?** Four characters, on 2 of
     2 discs whose offsets anybody has recorded, and never the field §2's table
     was tabulating. Nobody has hexdumped byte `0xB0` of the other three
     pressings. **Now the cheapest check on the platform.**
+    **[3 of 5] Three of three, and still nothing.** *The Secrets of Hosea
+    Freeman* reads `fdiv` at `0x0B0` too. Two unopened pressings left, and this
+    is still the cheapest check on the platform.
 13. **Does any other Meridian-mastered pressing carry the `MD20` record at
     LBA 15, and the hundredths counter in its file records' timezone byte?**
     (§4.) Five seconds each, and each one turns a fact about one disc into a
     fact about a mastering house.
+    **[3 of 5] Yes to the first, yes with an exact arithmetic match to the
+    second, a fourth fingerprint found, and the fourth one's description
+    corrected.** *The Secrets of Hosea Freeman* carries `MD20` at LBA 15, once
+    in the image. **The free-extent record was read for the first time**, at
+    the address `MD20` had been publishing all along: LBA 115,469, holding
+    115,477 / 517 / 114,952, with **114,952 + 517 = 115,469**, the record's own
+    address — the same arithmetic as that disc's 183,623 + 518 = 184,141.
+    **A free-space bitmap sector at LBA 115,476 holds exactly 517 set bits**,
+    stating the same run a third time. **And the hundredths counter is not
+    one:** 997 of 1,161 file records carry the single value 69, where a uniform
+    counter over 0..99 would put 11.6 there — and *Race the Clock*'s own
+    published figure, 2,171 of 3,384 on the same value, has the same shape.
+    See §4. **This question moves from one disc to a mastering house, which is
+    what it was for.**
 14. **Does the stock ROM play AVI?** *Race the Clock* ships 1,208 Video for
     Windows files, registers the extension with MCI, tunes the player, and
     names two non-standard AVI drivers at `\mci\coreavi\mciavi.cor` and
@@ -1034,3 +1562,40 @@ each did to it.*
     homebrew concluded AVI was unsupported and that the platform's movies are
     `.FLI`. **A disc cannot settle this**; a ROM dump and a `find` for
     `mciavi.cor` can.
+    **[3 of 5] Harder, not easier.** *The Secrets of Hosea Freeman*'s `WIN.INI`
+    is **169 bytes, the same 169 bytes, differing from *Race the Clock*'s at
+    exactly one offset — 132, the digit of `StupidMode`** — and it registers
+    `AVI=AVIVideo` and tunes `[MCIAVI]` **on a disc with zero `.AVI` files.**
+    So the AVI configuration is at least partly a template, most likely the
+    Tandy SDK's. **Nothing about *Race the Clock*'s 1,208 real AVI files
+    changes; what weakens is the `.INI` as evidence of a deliberate choice.**
+    And with two samples the `[MCIAVI]` tuning cannot be attributed either way,
+    because the one differing byte is not in that block. **A third Windows VIS
+    `WIN.INI` settles it and two pressings are unopened.**
+
+**New, from the third pressing:**
+
+15. **What does `INT 2Fh AH=81h, AL=11h` do?** *The Secrets of Hosea Freeman*
+    ships `OPENDOOR.COM` — **seven bytes**, `MOV AH,81h / MOV AL,11h / INT 2Fh
+    / RET` — and its vendor block names it in the launch list, after
+    `minwin a:`. `AH=81h` is not a documented DOS multiplex handler. It is the
+    only `INT 2Fh` in any program on that disc: **zero `CD 2F` in 78,512 bytes
+    of code.** This is the second private ROM API number a retail disc has
+    handed this collection, after *Sherlock Holmes*'s `INT 10h AH=50h`, and
+    like that one **it needs a VIS BIOS.** §10 now carries a column for it.
+16. **What authoring system made the VIS titles' content, and did it run on
+    something else?** The third disc's 26 script files each carry, at a fixed
+    offset, **the Apple II ProDOS 8 QUIT code's message table in high-bit-set
+    ASCII** — `NOT A TYPE "SYS" FILE` on 26 of 26,
+    `ENTER PATHNAME OF NEXT APPLICATION` on 24 of 26 — inside a bytecode for a
+    VM that lives in a Win16 executable. **A publisher's Apple II authoring
+    pipeline left its operating system's exhaust in a 1992 Windows appliance's
+    data files.** This is not evidence that the VIS runs 6502 code and must not
+    be read as such. **What would close it:** compare those 177-byte blocks
+    against a ProDOS 8 image at `$D100`. Look for the same shape on any other
+    educational VIS title.
+17. **Are VIS bitmaps stored the way their headers say?** On the third disc,
+    **no**: 546 of 546 `.BID` declare a positive `biHeight` — bottom-up — and
+    store their scanlines **top-down**, and every arithmetic check closes
+    either way. Found by rendering an image and reading a road sign. **Check
+    this on every disc, by looking, and do not trust the field.**

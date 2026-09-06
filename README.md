@@ -28,7 +28,7 @@ writing code, running it, and watching it fail.
 
 | Mark | Means |
 |---|---|
-| **[N of 5]** | Measured on retail pressings. **Five are in hand and two are documented**; the denominator moves as more are opened. |
+| **[N of 5]** | Measured on retail pressings. **Five are in hand and three are documented**; the denominator moves as more are opened. |
 | **[authoring]** | Proven by writing code that runs on the machine. Real measurement, wrong direction — it says what the console does, not what a published disc contains. To date the "machine" has been MAME's VIS driver, not silicon; the console itself is genuinely scarce. |
 | **[unverified]** | From the Tandy SDK documents, and not measured at all. |
 
@@ -55,13 +55,13 @@ that was `STRETCH 2X` the entire time.
 | 7 | The hand controller — virtual keys `0x70`–`0x79`, no `WM_KEYUP`, and why **`HC.DLL` in the import table detects a title that reads the controller** |
 | 8 | The executables: NE headers, and an **import table that is a capability list, for free** — plus **what to do when the binary turns out to be MZ**, which is what the first documented disc shipped |
 | 9 | Under 1 MB of DOS arena — the constraint every commercial title was also written under, and what it predicts about their discs |
-| 10 | Baselines — **five rows, two of them filled from measurement**, and five columns the two documented discs made me want |
+| 10 | Baselines — **five rows, three of them filled from measurement**, and eight columns the documented discs made me want |
 | 11 | Order of work — the machine half established, the disc half proposed |
-| 12 | The hash lists — **two exist and both crossed to zero**, and the second one found four fifths of its own disc duplicated inside itself |
+| 12 | The hash lists — **three exist and all three crossed to zero**, and the byte-level comparison this section asked for finally ran: two discs' `WIN.INI` differ by **one byte** |
 
 ## Discs it is drawn from
 
-**Two documented, three in hand.** The other three have given up their
+**Three documented, two more in hand.** The other two have given up their
 `CONTROL.TAT` (section 2) and nothing else. The full write-up for each lives in
 the family index:
 **[vis-gamelist-doc](https://github.com/vs-sr-dev/vis-gamelist-doc)**.
@@ -70,6 +70,7 @@ the family index:
 |---|---|---|---|
 | **[Sherlock Holmes: Consulting Detective, Vol. I](https://github.com/vs-sr-dev/vis-sherlockholmes-doc)** | **1992** | **1(12) 31-Aug-92** | **ICOM Simulations. Documented end to end. 193 files, 445,760,838 bytes, and it contains no Windows executable at all — see the box in section 1** |
 | **[Race the Clock](https://github.com/vs-sr-dev/vis-racetheclock-doc)** | **1992** | **1(12) 31-Aug-92** | **Mindplay / Methods & Solutions. Documented end to end. 3,625 files, 374,094,820 bytes, and it is the Win16 NE application section 1 always said a VIS title would be — cut thirteen days after the disc above, by the same tool build** |
+| **[The Secrets of Hosea Freeman](https://github.com/vs-sr-dev/vis-thesecretsofhoseafreeman-doc)** | **1992** | **1(13) 9-Oct-92** | **Top Ten Software. Documented end to end. 1,161 files, 236,496,896 bytes. A treasure hunt through a New Bedford whaling house and museum, and the first pressing to ship a `.DLL`, to import `DISPDIB` and to carry 16-bit audio — cut thirteen days after the disc above, by the same mastering house, and the first documented disc on the later tool build** |
 | Atlas of U.S. Presidents | 1992 | 1(12) 31-Aug-92 | Applied Optical Media. Title field claims `Ver. 1.0` |
 | Bible Lands, Bible Stories | 1992 | 1(12) 31-Aug-92 | Context/InterMedia. **A retail pressing whose title field calls it a prototype demo** |
 | Fitness Partner | 1992/93 | 1(13) 9-Oct-92 | Computer Directions. Title field says **`V.90`** — a pre-1.0 version number, shipped |
@@ -146,6 +147,35 @@ title claims about itself.
 And it has already produced a leftover, in the field nobody reviews: **the retail
 *Bible Lands* pressing describes itself as `Bible Prototype Demo`**, and the
 retail *Fitness Partner* calls itself version `.90`.
+
+### And what the third disc did to this document
+
+**It confirmed section 1 a second time and showed that the confirmation is not
+one thing.** Two Windows VIS titles, thirteen days apart, and they do not use
+the same runtime.
+
+| | |
+|---|---|
+| §1, *a VIS title is a Win16 NE application* | **[3 of 5] confirmed again — with two NE binaries, and the second is the platform's first `.DLL`.** And the two Windows discs share almost nothing else: `TVUI` on one and not the other, MCI strings on one and `waveOut` on the other, GDI on one and `DispDib` on the other |
+| §2, the 84-byte block | **six of six by md5, and for the first time three of three *byte for byte*.** The first differing byte against *Race the Clock* is offset **84** exactly |
+| §2, the length model | **`463 + list length` on 6 of 6**, and the sixth is the first prediction outside the 473..483 band it was fitted on: **486** |
+| §2, `fdiv` at `0x0B0` | **3 of 3**, still unexplained |
+| §2, the ATTENTION statement | **3 of 3** — it is a platform-wide stamp |
+| §2, the twelve binary bytes | **the `2F` agreement is gone (`C1` here) — and byte 6 equals byte 8 on all three discs** |
+| §4, the Meridian fingerprints | **`MD20` yes; the free-extent record read for the first time, at the address `MD20` names, with `114,952 + 517 = 115,469`; a fourth fingerprint found — a free-space bitmap sector with exactly 517 set bits.** And **the hundredths counter is not one**: 997 of 1,161 records carry a single value |
+| §5, the display path | **the first retail `DISPDIB` import** — and open question 2 is deliberately left at *nine documented, one driven, zero observed* |
+| §5, DIB orientation | **new: 546 of 546 bitmaps declare bottom-up and are stored top-down.** No arithmetic check can see it |
+| §6, the DAC | **`port=220 channel=7 int=7` on a third disc**, plus the first 16-bit audio and the first retail binary to name `waveOutOpen` and `waveOutWrite` |
+| §8, `WIN87EM` | **2 of 2, across two compilers** — Borland here, Microsoft C there |
+| §9, the 1× budget | mean 0.6531×, **and the first single file to exceed 1×** at 1.1974× |
+| §10, the baselines | **a third row, and three columns: moving-picture format, compression, and the undocumented ROM call each disc makes** |
+| §12, the hash lists | **a third zero**, and **the byte-level comparison this section has asked for since before the first VIS pipeline** — two `WIN.INI` that differ by one byte at offset 132 |
+| §11, the order of work | **a step 0: render one picture and play one sound and send them to somebody, before counting anything.** The third disc arrived unidentified and was identified in ten minutes that way |
+
+Two new questions came with it: **what `INT 2Fh AH=81h` does** — a seven-byte
+program in a retail launch list makes exactly one such call — and **why every
+one of that disc's script files carries the Apple II ProDOS 8 QUIT code's
+message table.**
 
 ## Contributing from a pipeline
 
