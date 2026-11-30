@@ -34,6 +34,7 @@ is the whole point:
 | **[N of 5]** | Measured on retail pressings. **Five are in hand and three are documented**; the denominator moves as more are opened. Older `[N of 3]` and `[N of 4]` marks that a new disc did not exercise are left where they are and re-declared as such rather than silently renumbered. |
 | **[authoring]** | Proven by writing code that runs on the machine and observing what it does. Real measurement, wrong direction — it says what the console does, not what a published disc contains. **To date the "machine" has been MAME's VIS driver, not silicon.** The console itself is genuinely scarce. |
 | **[unverified]** | From the Tandy SDK documents, and not measured at all. A hypothesis with a section number. |
+| **[visPC]** | Measured on [visPC](../visPC), an emulator written from scratch that boots the real ROM, **independent of MAME's driver**. Still not silicon — but it is a *second instrument*. A claim measured on both carries both marks; **where the two disagree, this document says so and the ROM is the referee.** *(Introduced 2026-11-28. First claim to carry it: the PIT retraction in §6, 2026-11-30.)* |
 
 **A mark is never promoted because nothing contradicted it.** An `[authoring]`
 finding does not become `[3 of 3]` because it seems like it ought to hold on a
@@ -860,19 +861,52 @@ play it.** Whether any of them do is unmeasured.
 > had, and that the retail driver `vwavmidi.drv` is a Tandy one that is not on
 > any disc — is now the load-bearing sentence, not a footnote.**
 
-**[authoring]** Two timing traps, and they are the same trap twice:
+> **RETRACTED (2026-11-30) — the PIT runs at 1.193 MHz, and the trap was in the
+> homebrew, not the machine.** The two bullets below were one measurement error
+> observed twice. The music scheduler that produced both of them (WolfVIS
+> milestone A.10.1) contained a *skip-the-gap* cap —
+> `if (alTimeCount > sqHackTime + 4) alTimeCount = sqHackTime;` — **which throws
+> away real time every time the music is serviced late**, and it was serviced late
+> on every render pass. Music therefore ran at about half speed with *any* clock
+> source; halving the divisor (1704 → 852) compensated by accident, and so did
+> blaming `timeGetTime`. Four independent checks:
+>
+> - **[MAME]** source: the VIS driver builds on the generic AT motherboard, whose
+>   PIT channels are clocked at `4772720/4` = **1,193,180 Hz**. MAME's PIT was
+>   never halved.
+> - **[ROM]** every timing constant in the VIS ROM — Phoenix BIOS (`INT 08h`
+>   divisor 65536, 18.2065 Hz), Microsoft `TIMER.DRV` (1193.18 counts/ms) and
+>   `SOUND.DRV`, Tandy GBIOS (counts / 1193 = ms) — assumes 1.193 MHz.
+> - **[visPC]** the A.26 build of the same game, with the cap gone but the halved
+>   divisor kept, plays **61.28 s of IMF music in 30.73 s (×1.994)**, and by ear
+>   it is twice the tempo of the original soundtrack; the A.27 build with 1705
+>   plays at ×0.998. A MIDI file through the MCI sequencer — MMSYSTEM's timer —
+>   plays its notes 0 / 0.48 / 0.98 / 1.48 s apart against 0 / 0.5 / 1.0 / 1.5 s
+>   in the file.
+> - **[authoring]** the homebrew itself later found the cap ("an accumulator cap
+>   loses real audio time … perceived as half speed", A.23.2 and A.26) and removed
+>   it, without revisiting the divisor that had been tuned around it.
+>
+> **The portable lesson is the opposite of the one this section used to draw:**
+> constants derived from PC arithmetic are *right* on this machine. When a
+> measured clock comes out at exactly half or double, look for time being
+> discarded or counted twice before doubting the crystal. One real hazard
+> survives: the counter wraps every 65,536 counts, **55 ms**, so code that reads
+> it less often than that loses whole wraps.
 
-- **`timeGetTime` returns at half rate and `timeBeginPeriod` is not honoured.**
-  Do not use MMSYSTEM for audio timing on this machine.
-- **The PIT runs at ≈596 kHz, not the 1.193 MHz a PC person expects.** The
+~~**[authoring]** Two timing traps, and they are the same trap twice:~~
+
+- ~~**`timeGetTime` returns at half rate and `timeBeginPeriod` is not honoured.**
+  Do not use MMSYSTEM for audio timing on this machine.~~
+- ~~**The PIT runs at ≈596 kHz, not the 1.193 MHz a PC person expects.** The
   empirical constant is **852 cycles per tick** where the theoretical figure says
   1704. Reading the latch is non-disruptive, so PIT-direct timing is the reliable
-  path.
+  path.~~
 
-That second one is the most portable finding in this document: **any timing
+~~That second one is the most portable finding in this document: **any timing
 constant on this machine derived from PC arithmetic is off by a factor of two.**
 If a retail title's audio runs at the wrong speed under emulation, this is the
-first thing to check.
+first thing to check.~~
 
 ## 7. Input — the hand controller
 

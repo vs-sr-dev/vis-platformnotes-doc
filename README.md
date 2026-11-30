@@ -31,6 +31,7 @@ writing code, running it, and watching it fail.
 | **[N of 5]** | Measured on retail pressings. **Five are in hand and three are documented**; the denominator moves as more are opened. |
 | **[authoring]** | Proven by writing code that runs on the machine. Real measurement, wrong direction — it says what the console does, not what a published disc contains. To date the "machine" has been MAME's VIS driver, not silicon; the console itself is genuinely scarce. |
 | **[unverified]** | From the Tandy SDK documents, and not measured at all. |
+| **[visPC]** | Measured on visPC, a from-scratch emulator that boots the real ROM independently of MAME. A second instrument, not silicon; where it and MAME disagree the document says so. *(First used for the PIT retraction in §6.)* |
 
 **A mark is never promoted because nothing contradicted it.** An `[authoring]`
 finding does not become `[3 of 3]` because it ought to hold on a retail disc.
@@ -51,7 +52,7 @@ that was `STRETCH 2X` the entire time.
 | 3 | ISO 9660, and reading a disc that is really an uninstalled Windows install tree |
 | 4 | Censusing the disc — including **two independent dates per pressing**, which no other platform here offers |
 | 5 | The display path: nine documented `DVA` modes, one proven, **zero measured on retail**; GDI against DispDib; and the flag that was read wrong for a session |
-| 6 | Audio: OPL3 at `0x388`/`0x389`, **the DAC this document said did not exist**, and the PIT that runs at **≈596 kHz** so every constant borrowed from PC arithmetic is off by two |
+| 6 | Audio: OPL3 at `0x388`/`0x389`, **the DAC this document said did not exist**, and ~~the PIT that runs at **≈596 kHz** so every constant borrowed from PC arithmetic is off by two~~ **the PIT that runs at 1.193 MHz after all — a retraction: the "half rate" was time discarded by a homebrew music scheduler** |
 | 7 | The hand controller — virtual keys `0x70`–`0x79`, no `WM_KEYUP`, and why **`HC.DLL` in the import table detects a title that reads the controller** |
 | 8 | The executables: NE headers, and an **import table that is a capability list, for free** — plus **what to do when the binary turns out to be MZ**, which is what the first documented disc shipped |
 | 9 | Under 1 MB of DOS arena — the constraint every commercial title was also written under, and what it predicts about their discs |
