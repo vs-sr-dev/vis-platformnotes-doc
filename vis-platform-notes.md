@@ -19,9 +19,9 @@ studio nobody has heard of. **It was identified by rendering one bitmap and
 playing one sound file, in the first ten minutes, before anything was
 counted.** That is now the first instruction in §11.
 
-Three years of homebrew work on this platform — a Win16 OPL3 synthesizer, a
-media browser, and a native *Wolfenstein 3D* port — produced a large number of
-real measurements about the *console*: its timers, its audio hardware, its
+Four months of homebrew work on this platform, from late April 2026 — a Win16
+OPL3 synthesizer, a media browser, and a native *Wolfenstein 3D* port —
+produced a large number of real measurements about the *console*: its timers, its audio hardware, its
 display path, its input, and a long list of things that do not work the way the
 documentation says. None of that came from opening a retail disc. It came from
 writing code, running it, and watching it fail.
@@ -1592,7 +1592,7 @@ each did to it.*
 14. **Does the stock ROM play AVI?** *Race the Clock* ships 1,208 Video for
     Windows files, registers the extension with MCI, tunes the player, and
     names two non-standard AVI drivers at `\mci\coreavi\mciavi.cor` and
-    `\mci\modavi\mciavi.mod` that **are not on the disc**. Three years of
+    `\mci\modavi\mciavi.mod` that **are not on the disc**. Four months of
     homebrew concluded AVI was unsupported and that the platform's movies are
     `.FLI`. **A disc cannot settle this**; a ROM dump and a `find` for
     `mciavi.cor` can.

@@ -17,7 +17,7 @@ link here rather than fork it.
 to open a platform checklist from, and it is why this document uses three marks
 rather than one.
 
-Three years of homebrew on this console — an [OPL3
+Four months of homebrew on this console, from late April 2026 — an [OPL3
 synthesizer](https://github.com/vs-sr-dev/vis-synth), a [media
 browser](https://github.com/vs-sr-dev/vis-fileviewer) and a native
 [*Wolfenstein 3D* port](https://github.com/vs-sr-dev/vis-wolf3d) — produced a
